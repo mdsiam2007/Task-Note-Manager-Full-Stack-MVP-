@@ -1,7 +1,7 @@
 import cors from "cors";
 import express, { type Express } from "express";
-import rateLimit from "express-rate-limit";
-import helmet from "helmet";
+import rateLimitModule from "express-rate-limit";
+import helmetModule from "helmet";
 import { env } from "./config/env.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 import { authRouter } from "./routes/auth.routes.js";
@@ -10,8 +10,14 @@ import { AppError } from "./utils/errors.js";
 
 export function createApp(): Express {
   const app = express();
+  const helmet =
+    (helmetModule as unknown as { default?: typeof helmetModule }).default ??
+    helmetModule;
+  const rateLimit =
+    (rateLimitModule as unknown as { default?: typeof rateLimitModule })
+      .default ?? rateLimitModule;
 
-  app.use(helmet());
+  app.use((helmet as unknown as () => express.RequestHandler)());
   app.use(
     cors({
       origin: env.FRONTEND_URL,
@@ -20,7 +26,9 @@ export function createApp(): Express {
   );
   app.use(express.json({ limit: "100kb" }));
 
-  const authRateLimiter = rateLimit({
+  const authRateLimiter = (
+    rateLimit as unknown as (opts: Record<string, unknown>) => express.RequestHandler
+  )({
     windowMs: 15 * 60 * 1000,
     max: env.NODE_ENV === "test" ? 1000 : 30,
     standardHeaders: true,
