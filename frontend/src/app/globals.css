@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(98.5% 0.004 264);
+  --color-foreground: oklch(15% 0.025 264);
+
+  --color-card: oklch(100% 0 0);
+  --color-card-foreground: oklch(15% 0.025 264);
+
+  --color-primary: oklch(51% 0.21 264);
+  --color-primary-foreground: oklch(99% 0.005 264);
+
+  --color-secondary: oklch(95% 0.012 264);
+  --color-secondary-foreground: oklch(22% 0.03 264);
+
+  --color-muted: oklch(95.5% 0.008 264);
+  --color-muted-foreground: oklch(48% 0.02 264);
+
+  --color-accent: oklch(94.5% 0.015 264);
+  --color-accent-foreground: oklch(18% 0.03 264);
+
+  --color-destructive: oklch(55% 0.22 25);
+  --color-destructive-foreground: oklch(99% 0.005 264);
+
+  --color-border: oklch(90% 0.01 264);
+  --color-ring: oklch(51% 0.21 264);
+  --color-ring-offset: oklch(100% 0 0);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-slide-in: slide-in 0.22s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  --color-background: oklch(13% 0.02 264);
+  --color-foreground: oklch(97% 0.008 264);
+
+  --color-card: oklch(17% 0.022 264);
+  --color-card-foreground: oklch(97% 0.008 264);
+
+  --color-primary: oklch(62% 0.2 264);
+  --color-primary-foreground: oklch(99% 0.005 264);
+
+  --color-secondary: oklch(23% 0.025 264);
+  --color-secondary-foreground: oklch(96% 0.008 264);
+
+  --color-muted: oklch(22% 0.022 264);
+  --color-muted-foreground: oklch(66% 0.02 264);
+
+  --color-accent: oklch(24% 0.028 264);
+  --color-accent-foreground: oklch(97% 0.008 264);
+
+  --color-destructive: oklch(55% 0.2 25);
+  --color-destructive-foreground: oklch(99% 0.005 264);
+
+  --color-border: oklch(26% 0.022 264);
+  --color-ring: oklch(62% 0.2 264);
+  --color-ring-offset: oklch(17% 0.022 264);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
