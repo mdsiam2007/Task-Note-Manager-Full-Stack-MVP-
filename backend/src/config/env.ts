@@ -15,7 +15,14 @@ const envSchema = z.object({
   GROQ_API_KEY: z.string().optional(),
 });
 
-const parsed = envSchema.safeParse(process.env);
+const cleanEnv = Object.fromEntries(
+  Object.entries(process.env).map(([k, v]) => [
+    k,
+    typeof v === "string" ? v.replace(/^\uFEFF/, "").trim() : v,
+  ])
+);
+
+const parsed = envSchema.safeParse(cleanEnv);
 
 if (!parsed.success) {
   console.error("Invalid environment configuration:", parsed.error.flatten().fieldErrors);
