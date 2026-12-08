@@ -2,8 +2,9 @@ import { ApiError, type AuthResponse, type Task, type User } from "@/types";
 import type { TaskFormInput } from "@/lib/validators";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") ||
-  "http://localhost:7000";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/^\uFEFF/, "")
+    .trim()
+    .replace(/\/+$/, "") || "http://localhost:7000";
 
 function normalizeUser(raw: Record<string, unknown>): User {
   const id = String(raw.id ?? raw._id ?? "");
@@ -66,7 +67,16 @@ async function request<T>(
     : null;
 
   if (!response.ok) {
+    const nestedError =
+      payload &&
+      typeof payload.error === "object" &&
+      payload.error !== null &&
+      "message" in payload.error &&
+      typeof (payload.error as { message?: unknown }).message === "string"
+        ? (payload.error as { message: string }).message
+        : null;
     const message =
+      nestedError ||
       (payload && typeof payload.message === "string" && payload.message) ||
       (payload && typeof payload.error === "string" && payload.error) ||
       `Request failed with status ${response.status}`;
